@@ -388,26 +388,25 @@ export const PROJECTS: ProjectItem[] = [
       ja: 'Groqホスト型LLMによるクエリ分類を用いて、市場価格・病害虫対策・肥料に関する推奨情報を提供する農業アドバイザリーチャットボット。',
     },
     details: {
-      en: 'Classifies farmer queries into domain intents (market pricing, pest diagnostics, fertilizer schedules) and routes each to tailored advisory prompts powered by fast Groq-hosted LLMs. Deployed live so users can test real-time agricultural guidance directly in the browser.',
-      ja: '農家からの相談内容を市場価格・病害虫対策・施肥計画などの意図に自動分類し、Groqホスト型LLMで実践的なアドバイスを返すWebアプリ。ブラウザから動作を試せるライブデモを公開中です。',
+      en: 'Classifies farmer queries into domain intents (market pricing, pest diagnostics, fertilizer schedules) and routes each to tailored advisory prompts powered by fast Groq-hosted LLMs.',
+      ja: '農家からの相談内容を市場価格・病害虫対策・施肥計画などの意図に自動分類し、Groqホスト型LLMで実践的なアドバイスを返すWebアプリ。',
     },
     architecture: {
       en: [
         'Query classifier detects intent (market, pest, fertilizer)',
         'Routes request to specialized advisory handler & dataset lookup',
         'Groq-hosted LLM generates concise, actionable guidance',
-        'Deployed live web demo for instant browser access',
+        'Flask backend serves fast browser-based chat responses',
       ],
       ja: [
         'クエリ分類器が質問意図（価格・病害虫・肥料）を判定',
         '各ドメイン向けデータ参照と専門プロンプトへルーティング',
         'Groqホスト型LLMが分かりやすい回答を生成',
-        'ライブデモ環境を公開中',
+        'Flaskバックエンドから高速にチャット応答を返却',
       ],
     },
     tech: ['Python', 'Groq', 'LangChain', 'Flask', 'Pandas'],
     github: 'https://github.com/Saran-droid/Farmer-s-Chatbot',
-    demo: 'https://farmer-s-chatbot-1.onrender.com',
     diagramType: 'agri',
   },
   {
