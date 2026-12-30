@@ -1,28 +1,95 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-jakarta), var(--font-noto-jp), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --bg-page: #fafaf9;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f4f4f5;
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --border-hairline: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --accent: #059669;
+  --accent-soft: rgba(5, 150, 105, 0.1);
+}
+
+.dark {
+  --bg-page: #09090b;
+  --bg-surface: #111114;
+  --bg-subtle: #18181b;
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --border-hairline: #27272a;
+  --border-strong: #3f3f46;
+  --accent: #34d399;
+  --accent-soft: rgba(52, 211, 153, 0.12);
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: #03070f;
-  color: #f8fafc;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(16, 185, 129, 0.28);
+  color: inherit;
+}
+
+.bg-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(113, 113, 122, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(113, 113, 122, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.dark .bg-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+}
+
+.surface-subtle {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
 }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background-color: rgb(15 23 42);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: rgb(75 85 99);
+  background-color: rgba(113, 113, 122, 0.35);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: rgb(99 102 241);
+  background-color: var(--accent);
 }

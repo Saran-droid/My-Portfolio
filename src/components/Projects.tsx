@@ -1,170 +1,291 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
-import { Github, ExternalLink } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowUpRight, Github, Layers, X } from 'lucide-react';
+import { PROJECTS, UI, type ProjectItem } from '@/data/portfolio';
+import { useLanguage } from '@/components/language-provider';
+import { ProjectDiagram } from '@/components/ProjectDiagram';
 
-const projects = [
-  {
-    title: 'PharmaAssist-AI',
-    subtitle: 'Intelligent Pharmacy Support Agent',
-    description: 'Built a LangGraph orchestrator with intent classification, RAG-based FAQ retrieval, PostgreSQL tool-calling, and human escalation routing for end-to-end pharmacy support. Developed a dual-view Streamlit interface for customer chat and supervisor operations.',
-    tech: ['Python', 'LangGraph', 'LangChain', 'ChromaDB', 'PostgreSQL', 'Groq', 'FastAPI', 'Streamlit', 'HuggingFace'],
-    github: 'https://github.com/Saran-droid/pharmaassist-ai',
-    featured: true
-  },
-  {
-    title: 'Interview Voice Agent',
-    subtitle: 'AI-Powered Voice Interview Screening',
-    description: 'Created an AI voice agent that conducts initial interview screening rounds through phone calls. Built an HR-focused system that stores candidate context in PostgreSQL and sends automated SMS/email notifications.',
-    tech: ['Python', 'Twilio', 'FastAPI', 'MCP', 'Groq', 'PostgreSQL', 'Ngrok'],
-    github: 'https://github.com/Saran-droid/Interview-voice-agent',
-    featured: true
-  },
-  {
-    title: 'Agentic RAG',
-    subtitle: 'Intelligent Document Q&A System',
-    description: 'An intelligent chatbot using Retrieval-Augmented Generation (RAG) to answer questions based on uploaded PDF documents. Features semantic search, ReAct reasoning pattern, and persistent vector storage.',
-    tech: ['Python', 'LangGraph', 'LangChain', 'ChromaDB', 'Groq', 'FastAPI', 'Streamlit'],
-    github: 'https://github.com/Saran-droid/Agentic-rag',
-    featured: true
-  },
-  {
-    title: 'NL to DB',
-    subtitle: 'Natural Language Data Assistant',
-    description: 'Developed a multi-server MCP agent with Streamlit interface that converts natural-language questions into SQL queries, CSV analysis, and aggregated tabular outputs using AI.',
-    tech: ['Python', 'Streamlit', 'MCP', 'LangGraph', 'Groq', 'PostgreSQL', 'Pandas', 'PandasAI'],
-    github: 'https://github.com/Saran-droid/NL_to_DB',
-    featured: false
-  },
-  {
-    title: 'Notes QA Bot',
-    subtitle: 'PDF-based Question Answering',
-    description: 'PDF-based RAG system for academic documents. Users can upload PDFs and ask questions to receive intelligent answers using LLMs via OpenRouter. Features text chunking, embeddings, and vector storage.',
-    tech: ['Python', 'ChromaDB', 'Sentence Transformers', 'OpenRouter', 'Docker'],
-    github: 'https://github.com/Saran-droid/Notes-QA-Bot',
-    featured: false
-  },
-  {
-    title: 'Question Paper Generator',
-    subtitle: 'AI-Powered Academic Tool',
-    description: 'AI-powered question paper generation system for academic use. Generates questions using Groq LLM based on marks, topic, and Bloom\'s taxonomy level. Features question bank management and CIAT paper generation.',
-    tech: ['Python', 'FastAPI', 'Next.js', 'Groq', 'SQLite', 'TypeScript'],
-    github: 'https://github.com/Saran-droid/Question-paper-generator-using-generative-AI',
-    featured: false
-  },
-  {
-    title: 'Book Recommendation System',
-    subtitle: 'Vector-Based Semantic Retrieval',
-    description: 'Built an NLP recommendation engine using ChromaDB and HuggingFace embeddings to semantically match reader queries to relevant books with emotional filtering and genre-based recommendations.',
-    tech: ['Python', 'Gradio', 'LangChain', 'ChromaDB', 'HuggingFace'],
-    github: 'https://github.com/Saran-droid/Book-recommendation-system',
-    featured: false
-  },
-  {
-    title: 'Farmer\'s AI Chatbot',
-    subtitle: 'Agricultural Information Assistant',
-    description: 'AI chatbot for farmers providing market prices, pest control, and fertilizer recommendations with intelligent query classification via OpenRouter models. Features multilingual support and speech recognition.',
-    tech: ['Flask', 'OpenRouter API', 'LangChain', 'Pandas'],
-    github: 'https://github.com/Saran-droid/Farmer-s-Chatbot',
-    demo: 'https://farmer-s-chatbot-1.onrender.com',
-    featured: false
-  }
-];
+type FilterKey = 'featured' | 'agents' | 'rag' | 'all';
 
 export default function Projects() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const { lang } = useLanguage();
+  const [filter, setFilter] = useState<FilterKey>('featured');
+  const [selected, setSelected] = useState<ProjectItem | null>(null);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelected(null);
+    };
+    if (selected) {
+      document.addEventListener('keydown', onKeyDown);
+      document.body.style.overflow = 'hidden';
+    }
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [selected]);
+
+  const filteredProjects = PROJECTS.filter((p) => {
+    if (filter === 'featured') return p.featured;
+    if (filter === 'agents') return p.category === 'agents';
+    if (filter === 'rag') return p.category === 'rag';
+    return true;
+  });
+
+  const filters: { key: FilterKey; label: string }[] = [
+    { key: 'featured', label: UI.projects.filters.featured[lang] },
+    { key: 'agents', label: UI.projects.filters.agents[lang] },
+    { key: 'rag', label: UI.projects.filters.rag[lang] },
+    { key: 'all', label: UI.projects.filters.all[lang] },
+  ];
 
   return (
-    <section id="projects" className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-900">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-          transition={{ duration: 0.8 }}
-        >
-          <h2 className="text-4xl sm:text-5xl font-bold text-center mb-16 text-gray-800 dark:text-white">
-            Projects
-          </h2>
+    <section
+      id="projects"
+      className="border-b border-zinc-200/80 py-20 sm:py-28 dark:border-zinc-800/80"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-emerald-600 dark:text-emerald-400">
+              {UI.projects.eyebrow[lang]}
+            </p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-white">
+              {UI.projects.title[lang]}
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+              {UI.projects.subtitle[lang]}
+            </p>
+          </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {projects.map((project, index) => (
-              <motion.div
-                key={index}
-                className={`bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden flex flex-col ${
-                  project.featured ? 'md:col-span-2 lg:col-span-1' : ''
-                }`}
-                initial={{ opacity: 0, y: 50 }}
-                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                whileHover={{ y: -8 }}
+          {/* Filter Pills */}
+          <div className="flex flex-wrap gap-1.5 rounded-full border border-zinc-200 bg-zinc-100/80 p-1 self-start md:self-end dark:border-zinc-800 dark:bg-zinc-900">
+            {filters.map((item) => {
+              const active = filter === item.key;
+              return (
+                <button
+                  key={item.key}
+                  type="button"
+                  onClick={() => setFilter(item.key)}
+                  className={`relative rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                    active
+                      ? 'bg-zinc-950 text-white dark:bg-emerald-400 dark:text-zinc-950'
+                      : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Project Cards Grid */}
+        <motion.div layout className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project) => (
+              <motion.article
+                key={project.id}
+                layout
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.25 }}
+                className="surface-card group flex flex-col overflow-hidden rounded-3xl transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/50 hover:shadow-xl hover:shadow-zinc-950/5 dark:hover:border-emerald-400/40 dark:hover:shadow-black/40"
               >
-                <div className="p-6 flex flex-col flex-1">
-                  {project.featured && (
-                    <span className="inline-block px-3 py-1 bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-semibold rounded-full mb-3 self-start">
-                      Featured
+                <ProjectDiagram type={project.diagramType} />
+
+                <div className="flex flex-1 flex-col p-6">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                      {project.year}
                     </span>
-                  )}
-                  
-                  <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">
-                    {project.title}
-                  </h3>
-                  
-                  <p className="text-sm font-semibold text-blue-600 dark:text-blue-400 mb-3">
-                    {project.subtitle}
-                  </p>
-                  
-                  <p className="text-gray-600 dark:text-gray-400 mb-4 flex-1">
-                    {project.description}
-                  </p>
-                  
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.tech.slice(0, 4).map((tech, i) => (
-                      <span
-                        key={i}
-                        className="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded text-xs font-medium"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                    {project.tech.length > 4 && (
-                      <span className="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded text-xs font-medium">
-                        +{project.tech.length - 4} more
+                    {project.featured && (
+                      <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-700 dark:border-emerald-400/30 dark:bg-emerald-400/10 dark:text-emerald-300">
+                        {UI.projects.resumePick[lang]}
                       </span>
                     )}
                   </div>
-                  
-                  <div className="flex gap-3">
+
+                  <h3 className="mt-3 text-xl font-bold tracking-tight text-zinc-950 dark:text-white">
+                    {project.title}
+                  </h3>
+                  <p className="mt-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                    {project.subtitle[lang]}
+                  </p>
+
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                    {project.summary[lang]}
+                  </p>
+
+                  <div className="mt-5 flex flex-wrap gap-1.5">
+                    {project.tech.slice(0, 4).map((t) => (
+                      <span
+                        key={t}
+                        className="rounded border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[10px] text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                    {project.tech.length > 4 && (
+                      <span className="rounded border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[10px] text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+                        +{project.tech.length - 4}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="mt-5 flex items-center gap-2 border-t border-zinc-200 pt-4 dark:border-zinc-800">
+                    <button
+                      type="button"
+                      onClick={() => setSelected(project)}
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-zinc-300 bg-white px-3 py-2 text-xs font-semibold text-zinc-900 transition-colors hover:border-emerald-500 hover:text-emerald-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-emerald-400 dark:hover:text-emerald-300"
+                    >
+                      <Layers size={13} />
+                      <span>{UI.projects.viewDetails[lang]}</span>
+                    </button>
+
                     <a
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-4 py-2 bg-gray-800 hover:bg-gray-900 dark:bg-gray-700 dark:hover:bg-gray-600 text-white rounded-lg transition-all duration-300 text-sm font-medium"
+                      className="inline-flex items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 p-2 text-zinc-700 transition-colors hover:border-zinc-900 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-500 dark:hover:text-white"
+                      aria-label={`${project.title} GitHub`}
+                      title={UI.projects.code[lang]}
                     >
-                      <Github size={16} />
-                      <span>Code</span>
+                      <Github size={15} />
                     </a>
+
                     {project.demo && (
                       <a
                         href={project.demo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white rounded-lg transition-all duration-300 text-sm font-medium"
+                        className="inline-flex items-center justify-center gap-1 rounded-xl bg-zinc-950 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-600 dark:bg-emerald-400 dark:text-zinc-950 dark:hover:bg-emerald-300"
+                        title={UI.projects.demo[lang]}
                       >
-                        <ExternalLink size={16} />
                         <span>Demo</span>
+                        <ArrowUpRight size={13} />
                       </a>
                     )}
                   </div>
                 </div>
-              </motion.div>
+              </motion.article>
             ))}
-          </div>
+          </AnimatePresence>
         </motion.div>
       </div>
+
+      {/* Case-Study Modal */}
+      <AnimatePresence>
+        {selected && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelected(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 20, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.97 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              className="surface-card max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-3xl shadow-2xl"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-modal-title"
+            >
+              <div className="sticky top-0 z-10 flex items-center justify-between border-b border-zinc-200 bg-white/95 px-6 py-4 backdrop-blur-md dark:border-zinc-800 dark:bg-[#111114]/95">
+                <div className="flex items-center gap-2 font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                  <span>{selected.year}</span>
+                  <span>·</span>
+                  <span>{selected.subtitle[lang]}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelected(null)}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-zinc-200 text-zinc-600 transition-colors hover:border-zinc-900 hover:text-zinc-950 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-zinc-400 dark:hover:text-white"
+                  aria-label="Close details"
+                >
+                  <X size={15} />
+                </button>
+              </div>
+
+              <ProjectDiagram type={selected.diagramType} />
+
+              <div className="p-6 sm:p-8">
+                <h3
+                  id="project-modal-title"
+                  className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl dark:text-white"
+                >
+                  {selected.title}
+                </h3>
+
+                <p className="mt-4 text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-zinc-300">
+                  {selected.details[lang]}
+                </p>
+
+                <div className="mt-6">
+                  <h4 className="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                    {UI.projects.archHeading[lang]}
+                  </h4>
+                  <ol className="mt-3 space-y-2.5">
+                    {selected.architecture[lang].map((step, i) => (
+                      <li
+                        key={i}
+                        className="flex items-start gap-3 rounded-xl border border-zinc-200 bg-zinc-50/80 px-4 py-3 text-sm text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-200"
+                      >
+                        <span className="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                          0{i + 1}
+                        </span>
+                        <span>{step}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {selected.tech.map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <a
+                    href={selected.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-zinc-950 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-600 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-emerald-400"
+                  >
+                    <Github size={15} />
+                    <span>{UI.projects.code[lang]}</span>
+                  </a>
+                  {selected.demo && (
+                    <a
+                      href={selected.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-5 py-2.5 text-sm font-semibold text-emerald-700 transition-colors hover:bg-emerald-500/20 dark:border-emerald-400/40 dark:text-emerald-300"
+                    >
+                      <span>{UI.projects.demo[lang]}</span>
+                      <ArrowUpRight size={15} />
+                    </a>
+                  )}
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

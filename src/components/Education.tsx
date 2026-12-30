@@ -1,145 +1,196 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
-import { GraduationCap, Award, BookOpen } from 'lucide-react';
-
-const certifications = [
-  'Neural Networks & Deep Learning - DeepLearning.ai (Coursera)',
-  'Improving Deep Neural Networks - DeepLearning.ai (Coursera)',
-  'Exploratory Data Analysis for Machine Learning - IBM (Coursera)',
-  'Statistics & Reliability Analysis - NPTEL',
-  'Introduction to Data Science - Coursera',
-  'Python Classes & Inheritance - Coursera'
-];
+import { Award, CheckCircle2, Clock, GraduationCap, Languages, Sparkles } from 'lucide-react';
+import {
+  CERTIFICATIONS,
+  EDUCATION,
+  JAPANESE_MILESTONES,
+  SPOKEN_LANGUAGES,
+  UI,
+} from '@/data/portfolio';
+import { useLanguage } from '@/components/language-provider';
 
 export default function Education() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const { lang } = useLanguage();
 
   return (
-    <section id="education" className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-900">
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-          transition={{ duration: 0.8 }}
-        >
-          <h2 className="text-4xl sm:text-5xl font-bold text-center mb-16 text-gray-800 dark:text-white">
-            Education & Certifications
+    <section
+      id="education"
+      className="border-b border-zinc-200/80 py-20 sm:py-28 dark:border-zinc-800/80"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl">
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-emerald-600 dark:text-emerald-400">
+            {UI.credentials.eyebrow[lang]}
+          </p>
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-white">
+            {UI.credentials.title[lang]}
           </h2>
+        </div>
 
-          <div className="grid lg:grid-cols-2 gap-8">
-            {/* Education */}
+        <div className="mt-12 grid gap-6 lg:grid-cols-12">
+          {/* Left: Education & Certifications */}
+          <div className="space-y-6 lg:col-span-6">
             <motion.div
-              className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden"
-              initial={{ opacity: 0, x: -50 }}
-              animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              whileHover={{ scale: 1.02 }}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-80px' }}
+              transition={{ duration: 0.45 }}
+              className="surface-card rounded-3xl p-6 sm:p-8"
             >
-              <div className="h-2 bg-gradient-to-r from-blue-500 to-indigo-500" />
-              <div className="p-8">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-lg flex items-center justify-center">
-                    <GraduationCap className="text-white" size={24} />
-                  </div>
-                  <h3 className="text-2xl font-bold text-gray-800 dark:text-white">
-                    Education
-                  </h3>
-                </div>
+              <div className="flex items-center gap-2.5 text-zinc-500 dark:text-zinc-400">
+                <GraduationCap size={17} className="text-emerald-600 dark:text-emerald-400" />
+                <span className="font-mono text-xs uppercase tracking-wider">
+                  {UI.credentials.educationLabel[lang]}
+                </span>
+              </div>
 
-                <div className="space-y-4">
-                  <div>
-                    <h4 className="text-xl font-bold text-gray-800 dark:text-white mb-2">
-                      B.Tech in Artificial Intelligence & Data Science
-                    </h4>
-                    <p className="text-blue-600 dark:text-blue-400 font-semibold mb-2">
-                      KPR Institute of Engineering and Technology
-                    </p>
-                    <p className="text-gray-600 dark:text-gray-400 mb-4">
-                      Nov 2022 – Apr 2026
-                    </p>
-                  </div>
+              <h3 className="mt-4 text-xl font-bold tracking-tight text-zinc-950 dark:text-white">
+                {EDUCATION.degree[lang]}
+              </h3>
+              <p className="mt-1 text-sm font-medium text-emerald-700 dark:text-emerald-400">
+                {EDUCATION.school}
+              </p>
 
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 p-4 rounded-xl">
-                      <div className="flex items-center gap-2 mb-2">
-                        <BookOpen size={18} className="text-blue-600 dark:text-blue-400" />
-                        <span className="text-sm font-semibold text-gray-600 dark:text-gray-400">CGPA</span>
-                      </div>
-                      <p className="text-2xl font-bold text-gray-800 dark:text-white">7.96/10</p>
-                    </div>
-
-                    <div className="bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-900/20 dark:to-purple-900/20 p-4 rounded-xl">
-                      <div className="flex items-center gap-2 mb-2">
-                        <Award size={18} className="text-indigo-600 dark:text-indigo-400" />
-                        <span className="text-sm font-semibold text-gray-600 dark:text-gray-400">Class 12</span>
-                      </div>
-                      <p className="text-2xl font-bold text-gray-800 dark:text-white">92%</p>
-                    </div>
-
-                    <div className="bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 p-4 rounded-xl">
-                      <div className="flex items-center gap-2 mb-2">
-                        <Award size={18} className="text-purple-600 dark:text-purple-400" />
-                        <span className="text-sm font-semibold text-gray-600 dark:text-gray-400">Class 10</span>
-                      </div>
-                      <p className="text-2xl font-bold text-gray-800 dark:text-white">91.5%</p>
-                    </div>
-
-                    <div className="bg-gradient-to-br from-pink-50 to-red-50 dark:from-pink-900/20 dark:to-red-900/20 p-4 rounded-xl">
-                      <div className="flex items-center gap-2 mb-2">
-                        <Award size={18} className="text-pink-600 dark:text-pink-400" />
-                        <span className="text-sm font-semibold text-gray-600 dark:text-gray-400">Mathematics</span>
-                      </div>
-                      <p className="text-2xl font-bold text-gray-800 dark:text-white">100/100</p>
-                    </div>
-                  </div>
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-zinc-200 pt-5 dark:border-zinc-800">
+                <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                  {EDUCATION.period[lang]}
+                </span>
+                <div className="inline-flex items-baseline gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/8 px-3.5 py-1 dark:border-emerald-400/25 dark:bg-emerald-400/10">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                    CGPA
+                  </span>
+                  <span className="font-mono text-base font-semibold text-emerald-700 dark:text-emerald-300">
+                    {EDUCATION.cgpa}
+                  </span>
                 </div>
               </div>
             </motion.div>
 
-            {/* Certifications */}
             <motion.div
-              className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden"
-              initial={{ opacity: 0, x: 50 }}
-              animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-              whileHover={{ scale: 1.02 }}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-80px' }}
+              transition={{ duration: 0.45, delay: 0.08 }}
+              className="surface-card rounded-3xl p-6 sm:p-8"
             >
-              <div className="h-2 bg-gradient-to-r from-purple-500 to-pink-500" />
-              <div className="p-8">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
-                    <Award className="text-white" size={24} />
-                  </div>
-                  <h3 className="text-2xl font-bold text-gray-800 dark:text-white">
-                    Certifications
-                  </h3>
-                </div>
+              <div className="flex items-center gap-2.5 text-zinc-500 dark:text-zinc-400">
+                <Award size={17} className="text-emerald-600 dark:text-emerald-400" />
+                <span className="font-mono text-xs uppercase tracking-wider">
+                  {UI.credentials.certsLabel[lang]}
+                </span>
+              </div>
 
-                <ul className="space-y-3">
-                  {certifications.map((cert, index) => (
-                    <motion.li
-                      key={index}
-                      className="flex gap-3 items-start p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
-                      initial={{ opacity: 0, x: 20 }}
-                      animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 20 }}
-                      transition={{ duration: 0.3, delay: 0.5 + index * 0.1 }}
-                    >
-                      <span className="text-purple-600 dark:text-purple-400 mt-1">✓</span>
-                      <span className="text-gray-700 dark:text-gray-300 text-sm">
-                        {cert}
-                      </span>
-                    </motion.li>
-                  ))}
-                </ul>
+              <div className="mt-5 divide-y divide-zinc-200 dark:divide-zinc-800">
+                {CERTIFICATIONS.map((cert) => (
+                  <div
+                    key={cert.title}
+                    className="flex items-start justify-between gap-4 py-3.5 first:pt-0 last:pb-0"
+                  >
+                    <div>
+                      <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                        {cert.title}
+                      </p>
+                      <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+                        {cert.issuer}
+                      </p>
+                    </div>
+                    <span className="shrink-0 rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[10px] text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+                      {cert.tag[lang]}
+                    </span>
+                  </div>
+                ))}
               </div>
             </motion.div>
           </div>
-        </motion.div>
+
+          {/* Right: Languages & Japan Track */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.45, delay: 0.12 }}
+            className="surface-card flex flex-col rounded-3xl p-6 sm:p-8 lg:col-span-6"
+          >
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5 text-zinc-500 dark:text-zinc-400">
+                <Languages size={17} className="text-emerald-600 dark:text-emerald-400" />
+                <span className="font-mono text-xs uppercase tracking-wider">
+                  {UI.credentials.languagesLabel[lang]}
+                </span>
+              </div>
+              <span className="rounded-full border border-zinc-200 bg-zinc-100 px-2.5 py-0.5 font-mono text-[11px] font-medium text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200">
+                日本語 · JP
+              </span>
+            </div>
+
+            <div className="mt-6 space-y-5">
+              {SPOKEN_LANGUAGES.map((item) => (
+                <div key={item.name.en}>
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="text-sm font-semibold text-zinc-950 dark:text-white">
+                      {item.name[lang]}
+                    </span>
+                    <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                      {item.level[lang]}
+                    </span>
+                  </div>
+                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">
+                    <motion.div
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${item.percent}%` }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.7, ease: 'easeOut' }}
+                      className="h-full rounded-full bg-emerald-600 dark:bg-emerald-400"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Japan Progression Timeline */}
+            <div className="mt-8 rounded-2xl border border-zinc-200 bg-zinc-50/80 p-5 dark:border-zinc-800 dark:bg-zinc-900/60">
+              <div className="grid gap-3 sm:grid-cols-3">
+                {JAPANESE_MILESTONES.map((m) => (
+                  <div
+                    key={m.level}
+                    className={`rounded-xl border p-3.5 ${
+                      m.status === 'done'
+                        ? 'border-emerald-500/40 bg-emerald-500/10 dark:border-emerald-400/35 dark:bg-emerald-400/10'
+                        : m.status === 'current'
+                          ? 'border-zinc-400/60 bg-white dark:border-zinc-600 dark:bg-zinc-900'
+                          : 'border-dashed border-zinc-300 bg-transparent dark:border-zinc-700'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-xs font-semibold text-zinc-950 dark:text-white">
+                        {m.level}
+                      </span>
+                      {m.status === 'done' ? (
+                        <CheckCircle2 size={14} className="text-emerald-600 dark:text-emerald-400" />
+                      ) : m.status === 'current' ? (
+                        <Clock size={14} className="text-amber-600 dark:text-amber-400" />
+                      ) : (
+                        <Sparkles size={14} className="text-zinc-400" />
+                      )}
+                    </div>
+                    <p className="mt-2 text-xs font-medium text-zinc-800 dark:text-zinc-200">
+                      {m.label[lang]}
+                    </p>
+                    <p className="mt-0.5 font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
+                      {m.date[lang]}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <p className="mt-4 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                {UI.credentials.japanNote[lang]}
+              </p>
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

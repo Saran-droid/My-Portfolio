@@ -1,111 +1,62 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
-import { Brain, Code, Database, Wrench } from 'lucide-react';
-
-const skillCategories = [
-  {
-    title: 'AI & LLM',
-    icon: Brain,
-    skills: [
-      'LangGraph', 'LangChain', 'RAG', 'MCP', 'ChromaDB',
-      'OpenAI API', 'Groq', 'HuggingFace Transformers',
-      'Sentence-Transformers', 'Whisper', 'BLIP',
-      'Machine Learning', 'Deep Learning'
-    ],
-    color: 'from-blue-500 to-indigo-500'
-  },
-  {
-    title: 'Backend & APIs',
-    icon: Code,
-    skills: [
-      'FastAPI', 'Streamlit', 'REST APIs', 'Twilio',
-      'PostgreSQL', 'Docker', 'Docker Compose'
-    ],
-    color: 'from-indigo-500 to-purple-500'
-  },
-  {
-    title: 'Data & ML',
-    icon: Database,
-    skills: [
-      'Pandas', 'NumPy', 'scikit-learn', 'PyTorch',
-      'OpenCV', 'EasyOCR', 'pdfplumber', 'openpyxl',
-      'asyncio', 'NLP', 'Feature Engineering',
-      'Model Optimization', 'Data Analysis'
-    ],
-    color: 'from-purple-500 to-pink-500'
-  },
-  {
-    title: 'Tools & Languages',
-    icon: Wrench,
-    skills: [
-      'Python', 'SQL', 'Java', 'Playwright',
-      'Stagehand', 'Git', 'GitHub', 'VS Code',
-      'Jupyter Notebook'
-    ],
-    color: 'from-pink-500 to-red-500'
-  }
-];
+import { SKILL_GROUPS, UI } from '@/data/portfolio';
+import { useLanguage } from '@/components/language-provider';
 
 export default function Skills() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const { lang } = useLanguage();
 
   return (
-    <section id="skills" className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-950">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-          transition={{ duration: 0.8 }}
-        >
-          <h2 className="text-4xl sm:text-5xl font-bold text-center mb-16 text-gray-800 dark:text-white">
-            Skills & Technologies
+    <section
+      id="skills"
+      className="border-b border-zinc-200/80 py-20 sm:py-28 dark:border-zinc-800/80"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl">
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-emerald-600 dark:text-emerald-400">
+            {UI.skills.eyebrow[lang]}
+          </p>
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-white">
+            {UI.skills.title[lang]}
           </h2>
+          <p className="mt-4 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+            {UI.skills.subtitle[lang]}
+          </p>
+        </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
-            {skillCategories.map((category, index) => {
-              const Icon = category.icon;
-              return (
-                <motion.div
-                  key={index}
-                  className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden"
-                  initial={{ opacity: 0, y: 50 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  whileHover={{ y: -5 }}
-                >
-                  <div className={`h-2 bg-gradient-to-r ${category.color}`} />
-                  <div className="p-6">
-                    <div className="flex items-center gap-3 mb-6">
-                      <div className={`w-12 h-12 rounded-lg bg-gradient-to-r ${category.color} flex items-center justify-center`}>
-                        <Icon className="text-white" size={24} />
-                      </div>
-                      <h3 className="text-2xl font-bold text-gray-800 dark:text-white">
-                        {category.title}
-                      </h3>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {category.skills.map((skill, i) => (
-                        <motion.span
-                          key={i}
-                          className="px-3 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
-                          whileHover={{ scale: 1.05 }}
-                          whileTap={{ scale: 0.95 }}
-                        >
-                          {skill}
-                        </motion.span>
-                      ))}
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </motion.div>
+        <div className="mt-12 grid divide-y divide-zinc-200 overflow-hidden rounded-3xl border border-zinc-200 bg-white sm:grid-cols-2 sm:divide-x lg:grid-cols-4 dark:divide-zinc-800 dark:border-zinc-800 dark:bg-[#111114]">
+          {SKILL_GROUPS.map((group, idx) => (
+            <motion.div
+              key={group.id}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-80px' }}
+              transition={{ duration: 0.4, delay: idx * 0.06 }}
+              className="flex flex-col p-6"
+            >
+              <div className="flex items-center justify-between">
+                <h3 className="text-base font-bold tracking-tight text-zinc-950 dark:text-white">
+                  {group.title[lang]}
+                </h3>
+                <span className="font-mono text-xs text-emerald-600 dark:text-emerald-400">
+                  {group.index}
+                </span>
+              </div>
+
+              <div className="mt-5 flex flex-wrap gap-2">
+                {group.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 font-mono text-xs text-zinc-800 transition-colors hover:border-emerald-500/50 hover:text-emerald-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-emerald-400/50 dark:hover:text-emerald-300"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );
