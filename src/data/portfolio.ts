@@ -114,7 +114,7 @@ export const PROFILE = {
     ja: '現場の業務を動かす',
   },
   heroTitleAccent: {
-    en: 'ship real outcomes.',
+    en: 'deliver real outcomes.',
     ja: '生成AIエージェントを設計・実装。',
   },
   heroSummary: {
@@ -230,7 +230,7 @@ export const PIPELINE_STAGES: PipelineStage[] = [
   {
     id: 'serve',
     index: '05',
-    label: { en: 'API & Deploy', ja: 'API化・デプロイ' },
+    label: { en: 'API & Packaging', ja: 'API化・コンテナ化' },
     shortRole: { en: 'FastAPI + Docker', ja: 'FastAPI / Docker' },
     title: {
       en: 'Containerized Services & Voice Delivery',
@@ -241,8 +241,8 @@ export const PIPELINE_STAGES: PipelineStage[] = [
       ja: 'エージェントおよびRAGシステムをFastAPIでAPI化し、Docker / Docker Composeでコンテナ化。Twilio連携による音声通話や自動通知にも対応します。',
     },
     impact: {
-      en: 'Reproducible local-to-demo deployments with clean API contracts.',
-      ja: 'ローカル検証から製品デモまで再現性の高いデプロイ環境を構築。',
+      en: 'Reproducible Dockerized setups with clean API contracts.',
+      ja: 'Dockerによる再現性の高い実行環境と明確なAPI設計を構築。',
     },
     tools: ['FastAPI', 'Docker', 'Docker Compose', 'Twilio'],
     snippet: `POST /v1/agents/run   -> 200 OK (stream)\nPOST /v1/rag/query    -> 200 OK (citations)\nPOST /v1/voice/screen -> 200 OK (Twilio TwiML)`,
@@ -504,7 +504,7 @@ export const PROJECTS: ProjectItem[] = [
         'Text chunking & Sentence Transformers embeddings',
         'ChromaDB local vector storage',
         'OpenRouter LLM synthesis',
-        'Dockerized reproducible deployment',
+        'Dockerized reproducible local setup',
       ],
       ja: [
         'テキスト分割と埋め込みベクトル生成',
@@ -727,7 +727,7 @@ export const UI = {
       ja: '自律型AIワークフローの構築プロセス',
     },
     subtitle: {
-      en: 'An interactive walkthrough of the production patterns used across my Value Health internship and open-source MCP builds.',
+      en: 'An interactive walkthrough of the engineering patterns used across my Value Health internship and open-source MCP builds.',
       ja: 'Value Health Inc. のインターン実績およびMCP開発で実践した設計パターンをステップごとに紹介します。',
     },
     impactLabel: { en: 'Measured Outcome', ja: '成果・実績' },
