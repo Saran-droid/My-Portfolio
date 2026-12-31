@@ -135,7 +135,7 @@ export const METRICS = [
     detail: { en: 'Formulary PDF pipelines', ja: '月次データ収集の自動化' },
   },
   {
-    value: '8.06',
+    value: '8.01',
     label: { en: 'B.Tech CGPA', ja: '大学 CGPA' },
     detail: { en: 'AI & Data Science ’26', ja: '2026年4月卒業' },
   },
@@ -420,12 +420,12 @@ export const PROJECTS: ProjectItem[] = [
     category: 'agents',
     featured: false,
     summary: {
-      en: 'LangGraph orchestrator with intent classification, RAG-based FAQ retrieval, PostgreSQL tool-calling, and human escalation routing with a dual-view Streamlit dashboard.',
-      ja: '意図分類・RAG FAQ検索・PostgreSQLツール呼び出し・有人エスカレーション制御を備えたLangGraph薬局サポートエージェント。',
+      en: 'LangGraph orchestrator with intent classification, RAG-based FAQ retrieval, PostgreSQL tool-calling, and human escalation routing with a dual-view Streamlit dashboard. My role: database tool layer, PostgreSQL connection pooling, RAG/ChromaDB contribution.',
+      ja: '意図分類・RAG FAQ検索・PostgreSQLツール呼び出し・有人エスカレーション制御を備えたLangGraph薬局サポートエージェント。担当範囲：データベースツール層、PostgreSQLコネクションプーリング、RAG/ChromaDBの実装。',
     },
     details: {
-      en: 'Features both customer chat and supervisor operations views, allowing seamless handoff when queries require pharmacist approval or order verification.',
-      ja: '顧客向けチャット画面と管理者向けオペレーション画面のデュアルビューを実装し、確認が必要な問い合わせを安全に人へ引き継ぎます。',
+      en: 'Features both customer chat and supervisor operations views, allowing seamless handoff when queries require pharmacist approval or order verification. My role: database tool layer, PostgreSQL connection pooling, RAG/ChromaDB contribution.',
+      ja: '顧客向けチャット画面と管理者向けオペレーション画面のデュアルビューを実装し、確認が必要な問い合わせを安全に人へ引き継ぎます。担当範囲：データベースツール層、PostgreSQLコネクションプーリング、RAG/ChromaDBの実装。',
     },
     architecture: {
       en: [
@@ -628,7 +628,7 @@ export const EDUCATION = {
     en: 'Nov 2022 – Apr 2026',
     ja: '2022年11月入学 – 2026年4月卒業',
   },
-  cgpa: '8.06',
+  cgpa: '8.01',
 };
 
 export const CERTIFICATIONS = [
